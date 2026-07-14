@@ -1,6 +1,6 @@
 import unittest
 from textnode import TextNode, TextType
-from htmlnode import HTMLNode
+from htmlnode import HTMLNode, LeafNode
 
 class TestTextNode(unittest.TestCase):
     def test_eq(self):
@@ -36,16 +36,29 @@ class TestTextNode(unittest.TestCase):
 class TestHTMLNode(unittest.TestCase):
     def test_html1(self):
         node = HTMLNode("a", None, None, {"href": "https://www.google.com"})
-        print(node.prop_to_html())
+        self.assertEqual(node.prop_to_html(), ' href="https://www.google.com"')
 
     def test_html2(self):
         node = HTMLNode("a", None, None, {"href": "https://www.google.com", "target": "_blank",})
-        print(node.prop_to_html())
+        self.assertEqual(node.prop_to_html(), ' href="https://www.google.com" target="_blank"')
     
     def test_html3(self):
         node = HTMLNode(None, None, None, None)
-        print(node.prop_to_html())
+        self.assertEqual(node.prop_to_html(), "")
         
+class TestLeafNode(unittest.TestCase):
+    def test_leaf1(self):
+        node = LeafNode("p", "Hello, world!")
+        self.assertEqual(node.to_html(), "<p>Hello, world!</p>")
+
+    def test_leaf2(self):
+        node = LeafNode("p", "This is a paragraph of text.")
+        self.assertEqual(node.to_html(), "<p>This is a paragraph of text.</p>")
+
+    def test_leaf3(self):
+        node = LeafNode("a", "Click me!", {"href": "https://www.google.com"})
+        self.assertEqual(node.to_html(), '<a href="https://www.google.com">Click me!</a>')
+
 if __name__ == "__main__":
     unittest.main()
 
