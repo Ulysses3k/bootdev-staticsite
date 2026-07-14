@@ -1,5 +1,6 @@
 import unittest
 from textnode import TextNode, TextType
+from htmlnode import HTMLNode
 
 class TestTextNode(unittest.TestCase):
     def test_eq(self):
@@ -31,7 +32,20 @@ class TestTextNode(unittest.TestCase):
         node = TextNode("This is a text node", TextType.PLAIN)
         node2 = TextNode("This is a text node", TextType.BOLD)
         self.assertNotEqual(node, node2)
+
+class TestHTMLNode(unittest.TestCase):
+    def test_html1(self):
+        node = HTMLNode("a", None, None, {"href": "https://www.google.com"})
+        print(node.prop_to_html())
+
+    def test_html2(self):
+        node = HTMLNode("a", None, None, {"href": "https://www.google.com", "target": "_blank",})
+        print(node.prop_to_html())
     
+    def test_html3(self):
+        node = HTMLNode(None, None, None, None)
+        print(node.prop_to_html())
+        
 if __name__ == "__main__":
     unittest.main()
 
