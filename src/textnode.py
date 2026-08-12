@@ -39,3 +39,12 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
         return LeafNode("img", "", {"src": text_node.url, "alt": text_node.text})
     else:
         raise Exception("Undetermined Text Type")
+
+def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, test_type: TextType) -> list[TextNode]:
+    new_nodes = []
+    for old_node in old_nodes:
+        if old_node.text_type != TextType.PLAIN:
+            new_list.append(old_node)
+        text_val = old_node.text
+        text_list = text.split(delimiter)
+        new_list.extend(text_list)
